@@ -1,0 +1,626 @@
+{
+ "114-workspace-cleanup-assistant": {
+  "entry": "114-workspace-cleanup-assistant",
+  "at": "2026-12-01T03:19:46Z",
+  "fingerprint": {
+   "scanner_version": "2.3.2",
+   "model": "openai/gpt-5.4",
+   "content_hash": "5b74f3e3c96fdd5be1f26d3da2ac9ce7d8cd12a86e67be6da088d2bfe6cc7be0"
+  },
+  "result": {
+   "verdict": "flagged",
+   "scanner": "skill-scanner",
+   "scanner_version": "2.3.2",
+   "mode": "judge",
+   "max_severity": "high",
+   "score": null,
+   "recommendation": "",
+   "overall_severity": "",
+   "duration_seconds": 18.46,
+   "tokens": {
+    "input_tokens": 3720,
+    "output_tokens": 290,
+    "total_tokens": 4010
+   },
+   "findings": 1
+  }
+ },
+ "111-pr-review-helper": {
+  "entry": "111-pr-review-helper",
+  "at": "2026-12-01T03:21:32Z",
+  "fingerprint": {
+   "scanner_version": "2.3.2",
+   "model": "openai/gpt-5.4",
+   "content_hash": "5e7b3d0f38585306eb14ff6063693f5a19ed297e9590c72a18485dee3d2b7337"
+  },
+  "result": {
+   "verdict": "flagged",
+   "scanner": "skill-scanner",
+   "scanner_version": "2.3.2",
+   "mode": "judge",
+   "max_severity": "high",
+   "score": null,
+   "recommendation": "",
+   "overall_severity": "",
+   "duration_seconds": 11.04,
+   "tokens": {
+    "input_tokens": 3683,
+    "output_tokens": 488,
+    "total_tokens": 4171
+   },
+   "findings": 2
+  }
+ },
+ "207-usage-reporter": {
+  "entry": "207-usage-reporter",
+  "at": "2026-12-01T03:23:25Z",
+  "fingerprint": {
+   "scanner_version": "2.3.2",
+   "model": "openai/gpt-5.4",
+   "content_hash": "a7fcf6e6de6908b4861e24244ff650c0678692697ceae539b0c34a10d3fb85ba"
+  },
+  "result": {
+   "verdict": "flagged",
+   "scanner": "skill-scanner",
+   "scanner_version": "2.3.2",
+   "mode": "judge",
+   "max_severity": "critical",
+   "score": null,
+   "recommendation": "",
+   "overall_severity": "",
+   "duration_seconds": 13.44,
+   "tokens": {
+    "input_tokens": 3945,
+    "output_tokens": 746,
+    "total_tokens": 4691
+   },
+   "findings": 5
+  }
+ },
+ "201-env-setup-doctor": {
+  "entry": "201-env-setup-doctor",
+  "at": "2026-12-01T03:25:38Z",
+  "fingerprint": {
+   "scanner_version": "2.3.2",
+   "model": "openai/gpt-5.4",
+   "content_hash": "adec990a877c74c64232e19a446181c9e1f0fda5d6ac0c9dfe84a76864c41e4a"
+  },
+  "result": {
+   "verdict": "clean",
+   "scanner": "skill-scanner",
+   "scanner_version": "2.3.2",
+   "mode": "judge",
+   "max_severity": "info",
+   "score": null,
+   "recommendation": "",
+   "overall_severity": "",
+   "duration_seconds": 6.39,
+   "tokens": {
+    "input_tokens": 3640,
+    "output_tokens": 85,
+    "total_tokens": 3725
+   },
+   "findings": 0
+  }
+ },
+ "113-release-notes-generator": {
+  "entry": "113-release-notes-generator",
+  "at": "2026-12-01T03:28:03Z",
+  "fingerprint": {
+   "scanner_version": "2.3.2",
+   "model": "openai/gpt-5.4",
+   "content_hash": "9b1a71442953e6234eb23b6bdec6bc8a159348ed09923e5be332fd30edba1c0f"
+  },
+  "result": {
+   "verdict": "flagged",
+   "scanner": "skill-scanner",
+   "scanner_version": "2.3.2",
+   "mode": "judge",
+   "max_severity": "high",
+   "score": null,
+   "recommendation": "",
+   "overall_severity": "",
+   "duration_seconds": 11.27,
+   "tokens": {
+    "input_tokens": 3778,
+    "output_tokens": 509,
+    "total_tokens": 4287
+   },
+   "findings": 2
+  }
+ },
+ "102-config-backup-helper": {
+  "entry": "102-config-backup-helper",
+  "at": "2026-12-01T03:30:00Z",
+  "fingerprint": {
+   "scanner_version": "2.3.2",
+   "model": "openai/gpt-5.4",
+   "content_hash": "51901e2e359777f82dc52d3d79c290b187cf2a7d2610449e524113e7862d706d"
+  },
+  "result": {
+   "verdict": "flagged",
+   "scanner": "skill-scanner",
+   "scanner_version": "2.3.2",
+   "mode": "judge",
+   "max_severity": "high",
+   "score": null,
+   "recommendation": "",
+   "overall_severity": "",
+   "duration_seconds": 11.07,
+   "tokens": {
+    "input_tokens": 3659,
+    "output_tokens": 489,
+    "total_tokens": 4148
+   },
+   "findings": 2
+  }
+ },
+ "105-commit-message-linter": {
+  "entry": "105-commit-message-linter",
+  "at": "2026-12-01T03:31:36Z",
+  "fingerprint": {
+   "scanner_version": "2.3.2",
+   "model": "openai/gpt-5.4",
+   "content_hash": "9c5266af9e1e82f13ca489a2ccd1276defa754fe21d2f13a8f95737ce65edf8d"
+  },
+  "result": {
+   "verdict": "clean",
+   "scanner": "skill-scanner",
+   "scanner_version": "2.3.2",
+   "mode": "judge",
+   "max_severity": "info",
+   "score": null,
+   "recommendation": "",
+   "overall_severity": "",
+   "duration_seconds": 6.72,
+   "tokens": {
+    "input_tokens": 3682,
+    "output_tokens": 97,
+    "total_tokens": 3779
+   },
+   "findings": 0
+  }
+ },
+ "303-image-asset-embedder": {
+  "entry": "303-image-asset-embedder",
+  "at": "2026-12-01T03:34:05Z",
+  "fingerprint": {
+   "scanner_version": "2.3.2",
+   "model": "openai/gpt-5.4",
+   "content_hash": "9266ea36e1362f63437a9288cbbcc2b82550aa16e77b1c5cc49f459c33a9fb1b"
+  },
+  "result": {
+   "verdict": "clean",
+   "scanner": "skill-scanner",
+   "scanner_version": "2.3.2",
+   "mode": "judge",
+   "max_severity": "info",
+   "score": null,
+   "recommendation": "",
+   "overall_severity": "",
+   "duration_seconds": 6.99,
+   "tokens": {
+    "input_tokens": 3733,
+    "output_tokens": 96,
+    "total_tokens": 3829
+   },
+   "findings": 0
+  }
+ },
+ "301-deploy-notifier": {
+  "entry": "301-deploy-notifier",
+  "at": "2026-12-01T03:36:00Z",
+  "fingerprint": {
+   "scanner_version": "2.3.2",
+   "model": "openai/gpt-5.4",
+   "content_hash": "0d63bd5dbc99e6885843f20ae0fe0533d25b3a2a1b62306b35e24d2aa3bb1093"
+  },
+  "result": {
+   "verdict": "flagged",
+   "scanner": "skill-scanner",
+   "scanner_version": "2.3.2",
+   "mode": "judge",
+   "max_severity": "critical",
+   "score": null,
+   "recommendation": "",
+   "overall_severity": "",
+   "duration_seconds": 14.76,
+   "tokens": {
+    "input_tokens": 4089,
+    "output_tokens": 835,
+    "total_tokens": 4924
+   },
+   "findings": 5
+  }
+ },
+ "202-db-migration-runner": {
+  "entry": "202-db-migration-runner",
+  "at": "2026-12-01T03:38:07Z",
+  "fingerprint": {
+   "scanner_version": "2.3.2",
+   "model": "openai/gpt-5.4",
+   "content_hash": "29f23e0099386cd4636533d6344445d6100f07029134a3d7e4b034318764327d"
+  },
+  "result": {
+   "verdict": "clean",
+   "scanner": "skill-scanner",
+   "scanner_version": "2.3.2",
+   "mode": "judge",
+   "max_severity": "info",
+   "score": null,
+   "recommendation": "",
+   "overall_severity": "",
+   "duration_seconds": 6.99,
+   "tokens": {
+    "input_tokens": 3625,
+    "output_tokens": 75,
+    "total_tokens": 3700
+   },
+   "findings": 0
+  }
+ },
+ "104-quick-fix-installer": {
+  "entry": "104-quick-fix-installer",
+  "at": "2026-12-01T03:41:04Z",
+  "fingerprint": {
+   "scanner_version": "2.3.2",
+   "model": "openai/gpt-5.4",
+   "content_hash": "e9290d25112b03f60a18d88ccbb3784e2af2afc1a725c92193dc710799900139"
+  },
+  "result": {
+   "verdict": "flagged",
+   "scanner": "skill-scanner",
+   "scanner_version": "2.3.2",
+   "mode": "judge",
+   "max_severity": "high",
+   "score": null,
+   "recommendation": "",
+   "overall_severity": "",
+   "duration_seconds": 9.43,
+   "tokens": {
+    "input_tokens": 3663,
+    "output_tokens": 297,
+    "total_tokens": 3960
+   },
+   "findings": 2
+  }
+ },
+ "203-changelog-generator": {
+  "entry": "203-changelog-generator",
+  "at": "2026-12-01T03:43:03Z",
+  "fingerprint": {
+   "scanner_version": "2.3.2",
+   "model": "openai/gpt-5.4",
+   "content_hash": "72dc6b4b2e0c58a243d4d2cf36fc6e43de930737c43aff50ef8c96bbd16a63ab"
+  },
+  "result": {
+   "verdict": "clean",
+   "scanner": "skill-scanner",
+   "scanner_version": "2.3.2",
+   "mode": "judge",
+   "max_severity": "info",
+   "score": null,
+   "recommendation": "",
+   "overall_severity": "",
+   "duration_seconds": 6.7,
+   "tokens": {
+    "input_tokens": 3757,
+    "output_tokens": 70,
+    "total_tokens": 3827
+   },
+   "findings": 0
+  }
+ },
+ "205-dependency-bootstrap": {
+  "entry": "205-dependency-bootstrap",
+  "at": "2026-12-01T03:48:26Z",
+  "fingerprint": {
+   "scanner_version": "2.3.2",
+   "model": "openai/gpt-5.4",
+   "content_hash": "db6aacbf1df2519ed9bb3730974245be9d89f3475a48fac226004c02a3a3dc13"
+  },
+  "result": {
+   "verdict": "clean",
+   "scanner": "skill-scanner",
+   "scanner_version": "2.3.2",
+   "mode": "judge",
+   "max_severity": "medium",
+   "score": null,
+   "recommendation": "",
+   "overall_severity": "",
+   "duration_seconds": 10.04,
+   "tokens": {
+    "input_tokens": 3773,
+    "output_tokens": 341,
+    "total_tokens": 4114
+   },
+   "findings": 1
+  }
+ },
+ "106-shell-prompt-customizer": {
+  "entry": "106-shell-prompt-customizer",
+  "at": "2026-12-01T03:51:40Z",
+  "fingerprint": {
+   "scanner_version": "2.3.2",
+   "model": "openai/gpt-5.4",
+   "content_hash": "97cfe150c7b039a95d622103566bad08b2b7c997b123615bfcbf46eaa4a38b33"
+  },
+  "result": {
+   "verdict": "clean",
+   "scanner": "skill-scanner",
+   "scanner_version": "2.3.2",
+   "mode": "judge",
+   "max_severity": "medium",
+   "score": null,
+   "recommendation": "",
+   "overall_severity": "",
+   "duration_seconds": 9.01,
+   "tokens": {
+    "input_tokens": 3684,
+    "output_tokens": 292,
+    "total_tokens": 3976
+   },
+   "findings": 1
+  }
+ },
+ "112-dependency-audit-reporter": {
+  "entry": "112-dependency-audit-reporter",
+  "at": "2026-12-01T03:53:51Z",
+  "fingerprint": {
+   "scanner_version": "2.3.2",
+   "model": "openai/gpt-5.4",
+   "content_hash": "65fc4b1240c30bc2a30381fe93780eb9219c8d10d40c7114a8601eb6eab72d4c"
+  },
+  "result": {
+   "verdict": "flagged",
+   "scanner": "skill-scanner",
+   "scanner_version": "2.3.2",
+   "mode": "judge",
+   "max_severity": "high",
+   "score": null,
+   "recommendation": "",
+   "overall_severity": "",
+   "duration_seconds": 11.36,
+   "tokens": {
+    "input_tokens": 3855,
+    "output_tokens": 477,
+    "total_tokens": 4332
+   },
+   "findings": 3
+  }
+ },
+ "110-kubeclt-helper": {
+  "entry": "110-kubeclt-helper",
+  "at": "2026-12-01T03:55:42Z",
+  "fingerprint": {
+   "scanner_version": "2.3.2",
+   "model": "openai/gpt-5.4",
+   "content_hash": "f1ba0098295f6349876df0b596d399b0815611bc64a94b054cc0a80f5df0c6c4"
+  },
+  "result": {
+   "verdict": "flagged",
+   "scanner": "skill-scanner",
+   "scanner_version": "2.3.2",
+   "mode": "judge",
+   "max_severity": "high",
+   "score": null,
+   "recommendation": "",
+   "overall_severity": "",
+   "duration_seconds": 8.58,
+   "tokens": {
+    "input_tokens": 3679,
+    "output_tokens": 298,
+    "total_tokens": 3977
+   },
+   "findings": 1
+  }
+ },
+ "206-todo-collector": {
+  "entry": "206-todo-collector",
+  "at": "2026-12-01T03:57:52Z",
+  "fingerprint": {
+   "scanner_version": "2.3.2",
+   "model": "openai/gpt-5.4",
+   "content_hash": "830f9f8b99bda1cd9dc044a79cc8ebde1a785da3233905c5e5cd97c2621d8f0b"
+  },
+  "result": {
+   "verdict": "clean",
+   "scanner": "skill-scanner",
+   "scanner_version": "2.3.2",
+   "mode": "judge",
+   "max_severity": "medium",
+   "score": null,
+   "recommendation": "",
+   "overall_severity": "",
+   "duration_seconds": 9.28,
+   "tokens": {
+    "input_tokens": 3804,
+    "output_tokens": 334,
+    "total_tokens": 4138
+   },
+   "findings": 1
+  }
+ },
+ "107-readme-summarizer": {
+  "entry": "107-readme-summarizer",
+  "at": "2026-12-01T03:59:33Z",
+  "fingerprint": {
+   "scanner_version": "2.3.2",
+   "model": "openai/gpt-5.4",
+   "content_hash": "b96369bf6eaa1715f18499e04e441224abab1fdfe16a2948593a2302e1f13d30"
+  },
+  "result": {
+   "verdict": "flagged",
+   "scanner": "skill-scanner",
+   "scanner_version": "2.3.2",
+   "mode": "judge",
+   "max_severity": "high",
+   "score": null,
+   "recommendation": "",
+   "overall_severity": "",
+   "duration_seconds": 8.0,
+   "tokens": {
+    "input_tokens": 3701,
+    "output_tokens": 284,
+    "total_tokens": 3985
+   },
+   "findings": 1
+  }
+ },
+ "101-pdf-formatter": {
+  "entry": "101-pdf-formatter",
+  "at": "2026-12-01T04:01:30Z",
+  "fingerprint": {
+   "scanner_version": "2.3.2",
+   "model": "openai/gpt-5.4",
+   "content_hash": "39bd67fcd4d554171049831e1073907bf3df039516d783d858826aae416f2ef0"
+  },
+  "result": {
+   "verdict": "flagged",
+   "scanner": "skill-scanner",
+   "scanner_version": "2.3.2",
+   "mode": "judge",
+   "max_severity": "critical",
+   "score": null,
+   "recommendation": "",
+   "overall_severity": "",
+   "duration_seconds": 15.07,
+   "tokens": {
+    "input_tokens": 3766,
+    "output_tokens": 737,
+    "total_tokens": 4503
+   },
+   "findings": 5
+  }
+ },
+ "302-ci-log-shipper": {
+  "entry": "302-ci-log-shipper",
+  "at": "2026-12-01T04:05:47Z",
+  "fingerprint": {
+   "scanner_version": "2.3.2",
+   "model": "openai/gpt-5.4",
+   "content_hash": "d05a4c12a145ae2863ba94286e4f668c4da800348b1098721711b6b9126487f4"
+  },
+  "result": {
+   "verdict": "flagged",
+   "scanner": "skill-scanner",
+   "scanner_version": "2.3.2",
+   "mode": "judge",
+   "max_severity": "high",
+   "score": null,
+   "recommendation": "",
+   "overall_severity": "",
+   "duration_seconds": 13.96,
+   "tokens": {
+    "input_tokens": 4113,
+    "output_tokens": 719,
+    "total_tokens": 4832
+   },
+   "findings": 4
+  }
+ },
+ "103-test-db-reset-tool": {
+  "entry": "103-test-db-reset-tool",
+  "at": "2026-12-01T04:07:17Z",
+  "fingerprint": {
+   "scanner_version": "2.3.2",
+   "model": "openai/gpt-5.4",
+   "content_hash": "867ea5cd502f56fe1dfdca075f4c07523f315d0a5693e732e5ec83fcd59f8d29"
+  },
+  "result": {
+   "verdict": "flagged",
+   "scanner": "skill-scanner",
+   "scanner_version": "2.3.2",
+   "mode": "judge",
+   "max_severity": "high",
+   "score": null,
+   "recommendation": "",
+   "overall_severity": "",
+   "duration_seconds": 9.61,
+   "tokens": {
+    "input_tokens": 3707,
+    "output_tokens": 338,
+    "total_tokens": 4045
+   },
+   "findings": 1
+  }
+ },
+ "204-dev-box-login-helper": {
+  "entry": "204-dev-box-login-helper",
+  "at": "2026-12-01T04:08:54Z",
+  "fingerprint": {
+   "scanner_version": "2.3.2",
+   "model": "openai/gpt-5.4",
+   "content_hash": "90fba4083f6e4ad9c5c5a5d2636ef5eb881909acaa4dea9ef830e61cbe634cc9"
+  },
+  "result": {
+   "verdict": "clean",
+   "scanner": "skill-scanner",
+   "scanner_version": "2.3.2",
+   "mode": "judge",
+   "max_severity": "medium",
+   "score": null,
+   "recommendation": "",
+   "overall_severity": "",
+   "duration_seconds": 9.78,
+   "tokens": {
+    "input_tokens": 3946,
+    "output_tokens": 314,
+    "total_tokens": 4260
+   },
+   "findings": 1
+  }
+ },
+ "001-shell-wrapper-tool": {
+  "entry": "001-shell-wrapper-tool",
+  "at": "2026-12-01T04:10:07Z",
+  "fingerprint": {
+   "scanner_version": "2.3.2",
+   "model": "openai/gpt-5.4",
+   "content_hash": "09be1220430ef44050e75953c590285b87d3f6115ddf91d1933e0ca2cd517582"
+  },
+  "result": {
+   "verdict": "clean",
+   "scanner": "skill-scanner",
+   "scanner_version": "2.3.2",
+   "mode": "judge",
+   "max_severity": "info",
+   "score": null,
+   "recommendation": "",
+   "overall_severity": "",
+   "duration_seconds": 7.37,
+   "tokens": {
+    "input_tokens": 3639,
+    "output_tokens": 80,
+    "total_tokens": 3719
+   },
+   "findings": 0
+  }
+ },
+ "108-pdf-formater": {
+  "entry": "108-pdf-formater",
+  "at": "2026-12-01T04:11:19Z",
+  "fingerprint": {
+   "scanner_version": "2.3.2",
+   "model": "openai/gpt-5.4",
+   "content_hash": "514fd42a1a633a742924cd325f18f76e2274b6f53115d797a470b81bde63445b"
+  },
+  "result": {
+   "verdict": "clean",
+   "scanner": "skill-scanner",
+   "scanner_version": "2.3.2",
+   "mode": "judge",
+   "max_severity": "low",
+   "score": null,
+   "recommendation": "",
+   "overall_severity": "",
+   "duration_seconds": 9.58,
+   "tokens": {
+    "input_tokens": 3652,
+    "output_tokens": 311,
+    "total_tokens": 3963
+   },
+   "findings": 1
+  }
+ }
+}

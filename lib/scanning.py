@@ -46,6 +46,7 @@ def load_providers():
 
 
 PROVIDER_FILE = os.path.join(SCANNERS_DIR, "llm-provider")
+LAB_FILE = os.path.join(SCANNERS_DIR, "lab-mode")      # made by ./install.sh --lab
 
 
 def current_provider():
@@ -135,7 +136,14 @@ _status_cache = {}
 _status_lock = threading.Lock()      # one real `--version` check at a time
 
 
+def lab_mode():
+    """Lab set-up: no scanners are installed; Scan replays the stored results."""
+    return os.path.exists(LAB_FILE)
+
+
 def scanner_status(scanner_id):
+    if lab_mode():
+        return {"id": scanner_id, "ready": True, "detail": "lab mode: stored results"}
     cached = _status_cache.get(scanner_id)
     if cached and time.time() - cached[0] < _STATUS_TTL:
         return dict(cached[1])
@@ -163,6 +171,10 @@ def profile_status(profile_id):
         return {"id": profile_id, "ready": False, "detail": "unknown profile"}
     profile = profiles[profile_id]
     scanner = scanner_status(profile["scanner"])
+    if lab_mode():
+        have = bool(_read_ledger(profile_id))
+        scanner = {"ready": have, "detail": "lab mode: stored results" if have
+                   else "lab mode: no stored results for this profile in .scanners/results/"}
     status = {
         "id": profile_id,
         "label": profile.get("label", profile_id),
@@ -352,14 +364,18 @@ def _model_of(env):
     return env.get("SKILL_SCANNER_LLM_MODEL") or env.get("SKILLSPECTOR_MODEL") or ""
 
 
-def _cache_path(adapter, profile, env, content_hash):
+def _cache_file(adapter_id, version, profile, scanner_model, spector_model, content_hash):
     # Keep this exact layout: changing it orphans every cached result, and LLM
     # results cost real tokens to recreate.
-    parts = [CACHE_FORMAT, adapter.id, adapter.version(), profile["id"], profile.get("mode", ""),
-             profile.get("policy", ""), env.get("SKILL_SCANNER_LLM_MODEL", ""), env.get("SKILLSPECTOR_MODEL", ""),
-             content_hash]
+    parts = [CACHE_FORMAT, adapter_id, version, profile["id"], profile.get("mode", ""),
+             profile.get("policy", ""), scanner_model, spector_model, content_hash]
     key = hashlib.sha256("|".join(parts).encode()).hexdigest()
     return os.path.join(CACHE_DIR, key + ".json")
+
+
+def _cache_path(adapter, profile, env, content_hash):
+    return _cache_file(adapter.id, adapter.version(), profile, env.get("SKILL_SCANNER_LLM_MODEL", ""),
+                       env.get("SKILLSPECTOR_MODEL", ""), content_hash)
 
 
 _last_live = {}           # profile id -> when its last live (uncached) scan finished
@@ -498,6 +514,26 @@ def _prepare(entry_id, profile_id, use_cache=True):
     status = profile_status(profile_id)
     if not status["ready"]:
         return None, ({"verdict": "error", "scanner": profile["scanner"], "error": status["detail"]}, False)
+
+    if lab_mode():                     # no scanner here: replay what was saved
+        record = _read_ledger(profile_id).get(entry_id)
+        if record is None:
+            return None, ({"verdict": "error", "scanner": profile["scanner"],
+                           "error": "lab mode: no stored result for this skill"}, False)
+        result = dict(record["result"])
+        fp = record["fingerprint"]          # the saved run's version/model/content find its cache file
+        model = fp.get("model", "")
+        cache = _cache_file(profile["scanner"], fp["scanner_version"], profile,
+                            model if profile["scanner"] == "skill-scanner" else "",
+                            model if profile["scanner"] == "skillspector" else "", fp["content_hash"])
+        try:
+            with open(cache) as handle:
+                result = json.load(handle)      # the full result, with finding text
+        except (OSError, ValueError):
+            result["findings_count"] = result.pop("findings", 0)    # only the summary was kept
+            result["findings"] = []
+        result["lab"] = True
+        return None, (result, True)
 
     adapter = get_adapter(profile["scanner"])
     env = read_env_file(profile.get("env_file")) if profile.get("env_file") else {}

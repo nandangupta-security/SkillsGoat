@@ -4,6 +4,7 @@
 #   ./install.sh                         install, then start the app
 #   ./install.sh --no-scanners           skip the optional scanners (about 900 MB)
 #   ./install.sh --scanners skillspector install only the named scanner(s), comma-separated
+#   ./install.sh --lab                   lab set-up: install no scanners; Scan shows the stored results
 #   ./install.sh --no-run                install only; start later with ./install.sh
 #   ./install.sh --port 9000             use another port (default 8765)
 #   ./install.sh --provider openai       LLM provider for every scanner: groq, openai or anthropic (default: ask)
@@ -20,6 +21,7 @@ SCANNERS="skill-scanner,skillspector"
 RUN=1
 BROWSER=1
 ASSUME_YES=0
+LAB=0
 PROVIDER=""
 
 say()  { printf '\n==> %s\n' "$*"; }
@@ -27,12 +29,13 @@ note() { printf '    %s\n' "$*"; }
 warn() { printf '    ! %s\n' "$*" >&2; }
 die()  { printf '\nERROR: %s\n' "$*" >&2; exit 1; }
 
-usage() { sed -n '2,13p' "$0" | sed 's/^# \{0,1\}//'; }
+usage() { sed -n '2,14p' "$0" | sed 's/^# \{0,1\}//'; }
 
 while [ $# -gt 0 ]; do
   case "$1" in
     --no-scanners) SCANNERS="" ;;
     --scanners)    [ $# -ge 2 ] || die "--scanners needs a value, e.g. --scanners skillspector"; SCANNERS="$2"; shift ;;
+    --lab)         LAB=1; SCANNERS="" ;;
     --no-run)      RUN=0 ;;
     --no-browser)  BROWSER=0 ;;
     --port)        [ $# -ge 2 ] || die "--port needs a number"; PORT="$2"; shift ;;
@@ -97,7 +100,25 @@ write_key_file() {   # $1 = target name, $2 = template name, $3 = variable that 
   chmod 600 "$target"
 }
 
-if [ -z "$SCANNERS" ]; then
+if [ "$LAB" -eq 1 ]; then
+  ls .scanners/results/*.json >/dev/null 2>&1 \
+    || die "lab set-up needs the stored results in .scanners/results/ (none found). Copy them there and run again."
+  chmod 700 .scanners
+  ls .scanners/cache/*.json >/dev/null 2>&1 \
+    || warn "no .scanners/cache/ here: Scan will show verdicts and counts but not the finding text. Copy .scanners/cache/ too."
+  : > .scanners/lab-mode
+  note "lab set-up: no scanners installed; Scan shows the stored results in .scanners/results/"
+else
+  if [ -f .scanners/lab-mode ]; then      # leaving lab set-up: drop the replayed results, scan for real
+    rm -f .scanners/lab-mode
+    rm -rf .scanners/results
+    note "left lab set-up: removed .scanners/results/; Scan will now run the scanners"
+  fi
+fi
+
+if [ "$LAB" -eq 1 ]; then
+  :
+elif [ -z "$SCANNERS" ]; then
   note "skipped (--no-scanners)"
 else
   mkdir -p .scanners

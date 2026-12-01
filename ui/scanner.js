@@ -263,10 +263,13 @@
         if (graded && res.overall_severity) bits.push("overall: " + res.overall_severity);
         bits.push("worst finding: " + (shown.length ? shown[0].severity : "none"), res.duration_seconds + "s");
         if (res.tokens && res.tokens.total_tokens) bits.push(res.tokens.total_tokens + " tokens");
-        if (res.cached) bits.push("from cache");
+        if (res.lab) bits.push("stored result");
+        else if (res.cached) bits.push("from cache");
         out.appendChild(el("p", { class: "sg-note", text: bits.filter(Boolean).join(" · ") }));
 
-        if (!shown.length) {
+        if (res.lab && res.findings_count !== undefined) {
+          out.appendChild(el("p", { class: "sg-note", text: (res.findings_count || 0) + " finding(s) reported; the saved copy has only the verdict and counts, not the finding text." }));
+        } else if (!shown.length) {
           out.appendChild(el("p", { class: "sg-note", text: "No findings above informational level." }));
         } else {
           var list = el("ul", { class: "sg-findings" });
