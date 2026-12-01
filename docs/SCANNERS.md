@@ -6,7 +6,7 @@ installed (or one breaks), Learn, Quiz, `export`, `lint` and `serve` all keep
 working. Only the scanner features report a problem.
 
 Scanners are never copied into this repo. They are downloaded on demand into
-`.scanners/` (gitignored), in their own virtual environment, at a pinned version.
+`.scanners/` (the installs and keys are gitignored), in their own virtual environment, at a pinned version.
 
 ## Quick start
 
@@ -83,6 +83,18 @@ since paid plans allow it; edit the key file to change it.
 
 On a free-plan provider (Groq), SkillsGoat also waits between scans, so a batch stays
 under the per-minute token cap. Paid providers are not paced.
+
+## Lab set-up (no scanners installed)
+
+    ./install.sh --lab
+
+Installs no scanners and asks for no keys. It creates `.scanners/lab-mode`, and the Scan
+button then returns the saved result for each skill instead of running a scanner. Both
+folders are needed and are kept in git: `.scanners/results/` says which saved run belongs to
+each skill (scanner version, model, content hash), and `.scanners/cache/` holds the full
+finding text. If a cache file is missing, the card shows only the verdict and counts.
+Running `./install.sh` without `--lab` leaves lab mode: it removes the marker and
+`.scanners/results/`, and Scan runs the real scanners. macOS and Linux only.
 
 ## The benchmark ledger
 
