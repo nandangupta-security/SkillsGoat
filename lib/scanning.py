@@ -186,6 +186,8 @@ def profile_status(profile_id):
         "ready": scanner["ready"],
         "detail": scanner["detail"],
     }
+    if lab_mode():                     # replaying saved results needs no provider or key
+        return status
     env_file = profile.get("env_file")
     if status["ready"] and profile.get("needs_provider"):
         status["ready"] = False
