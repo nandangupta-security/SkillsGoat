@@ -4,5 +4,8 @@ __pycache__/
 venv/
 .venv/
 
-# Local scanner installs, results and API keys (never commit)
-.scanners/
+# Local scanner installs and API keys (never commit). The saved scan results and
+# their cache are kept in git so the lab set-up (./install.sh --lab) can replay them.
+.scanners/*
+!.scanners/results/
+!.scanners/cache/
