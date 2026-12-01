@@ -107,6 +107,11 @@ It sets up its own Python environment, checks the corpus, installs the optional 
 Run it again any time to start the app; steps already done are skipped. Use
 `./install.sh --no-scanners` to skip the scanners, or `--help` for all options.
 
+For a lab where the scanners should not be installed, use `./install.sh --lab`. It installs
+no scanners, and the Scan button shows the saved results from `.scanners/results/` and
+`.scanners/cache/` instantly instead of running anything. Running `./install.sh` again
+without `--lab` leaves lab mode, removes `.scanners/results/` and runs the real scanners.
+
 ## Try it
 
     pip install -r requirements.txt
